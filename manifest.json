@@ -5,7 +5,7 @@
   "version_code": 301,
   "min_hw_rev": "waveshare-5-n16r8",
   "app_url": "https://github.com/djpulsipher/table-updates/releases/download/v0.3.1/app.bin",
-  "app_sha256": "ec14182374a67eb5b5d722a08bb74cf63df857e7985dfc4ad5330fa0ababbe0e",
-  "app_bytes": 1839296,
-  "notes": "First live Wi-Fi OTA release! Hardcoded official update source."
+  "app_sha256": "a8e0c6d404ea5c50b70ef043ecf2b29f19021f3b717f6fb3a984e02a3ea5aa48",
+  "app_bytes": 1841584,
+  "notes": "First live Wi-Fi OTA release! Fixed shift key, live Wi-Fi connect feedback, and official OTA source."
 }
