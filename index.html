@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TABLE Life Counter — Firmware Updates</title>
+  <style>
+    body{font-family:system-ui,-apple-system,sans-serif;background:#0d1310;color:#e8efe5;margin:0;padding:24px}
+    .wrap{max-width:680px;margin:0 auto}
+    .card{background:#16201a;border:1px solid #354c3b;border-radius:14px;padding:20px;margin-bottom:16px}
+    h1{margin:0 0 6px;font-size:24px}
+    h2{margin:0 0 12px;font-size:17px;color:#a7d3af}
+    p,li{color:#b6c6b8;line-height:1.5}
+    code{background:#0d1310;padding:2px 6px;border-radius:6px;border:1px solid #2b3d30;font-size:13px;word-break:break-all}
+    a{color:#7de094}
+    .badge{display:inline-block;background:#245934;border:1px solid #4ca464;color:#eef7ef;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <span class="badge">Latest Release: v0.3.1 (build 301)</span>
+      <h1>TABLE Life Counter OTA</h1>
+      <p>Official over-the-air firmware distribution for the Waveshare ESP32-S3-Touch-LCD-5 tabletop life counter.</p>
+    </div>
+    <div class="card">
+      <h2>Release Notes</h2>
+      <p>First live Wi-Fi OTA release! Hardcoded official update source.</p>
+      <ul>
+        <li><strong>Manifest:</strong> <a href="manifest.json"><code>manifest.json</code></a></li>
+        <li><strong>Firmware Binary:</strong> <a href="https://github.com/djpulsipher/table-updates/releases/download/v0.3.1/app.bin"><code>app.bin</code></a> (1,839,296 bytes / 1.75 MB)</li>
+        <li><strong>SHA-256:</strong> <code>ec14182374a67eb5b5d722a08bb74cf63df857e7985dfc4ad5330fa0ababbe0e</code></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>How to Update Your Device</h2>
+      <ol>
+        <li>Open the center menu on your TABLE unit &rarr; <strong>Settings</strong> &rarr; <strong>WIFI &amp; UPDATES</strong>.</li>
+        <li>Connect to Wi-Fi via <strong>PHONE SETUP (QR)</strong> or <strong>SCAN WI-FI</strong>.</li>
+        <li>Tap <strong>CHECK FOR UPDATES</strong>, then <strong>INSTALL v0.3.1</strong>.</li>
+      </ol>
+    </div>
+  </div>
+</body>
+</html>

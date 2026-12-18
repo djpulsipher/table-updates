@@ -1,0 +1,11 @@
+{
+  "product": "table-waveshare5",
+  "channel": "stable",
+  "version": "0.3.1",
+  "version_code": 301,
+  "min_hw_rev": "waveshare-5-n16r8",
+  "app_url": "https://github.com/djpulsipher/table-updates/releases/download/v0.3.1/app.bin",
+  "app_sha256": "ec14182374a67eb5b5d722a08bb74cf63df857e7985dfc4ad5330fa0ababbe0e",
+  "app_bytes": 1839296,
+  "notes": "First live Wi-Fi OTA release! Hardcoded official update source."
+}
