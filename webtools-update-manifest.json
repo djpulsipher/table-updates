@@ -1,0 +1,20 @@
+{
+  "name": "TABLE Life Counter (USB App Update - Keeps Saves & Art)",
+  "version": "0.3.1",
+  "new_install_prompt_erase": false,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "firmware/ota_data_initial.bin",
+          "offset": 434176
+        },
+        {
+          "path": "firmware/app.bin",
+          "offset": 458752
+        }
+      ]
+    }
+  ]
+}

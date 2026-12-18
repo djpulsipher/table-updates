@@ -3,42 +3,86 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>TABLE Life Counter — Firmware Updates</title>
+  <title>TABLE Life Counter — Firmware Updates &amp; USB Recovery</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
   <style>
     body{font-family:system-ui,-apple-system,sans-serif;background:#0d1310;color:#e8efe5;margin:0;padding:24px}
-    .wrap{max-width:680px;margin:0 auto}
+    .wrap{max-width:720px;margin:0 auto}
     .card{background:#16201a;border:1px solid #354c3b;border-radius:14px;padding:20px;margin-bottom:16px}
-    h1{margin:0 0 6px;font-size:24px}
+    h1{margin:6px 0 8px;font-size:24px}
     h2{margin:0 0 12px;font-size:17px;color:#a7d3af}
     p,li{color:#b6c6b8;line-height:1.5}
     code{background:#0d1310;padding:2px 6px;border-radius:6px;border:1px solid #2b3d30;font-size:13px;word-break:break-all}
     a{color:#7de094}
     .badge{display:inline-block;background:#245934;border:1px solid #4ca464;color:#eef7ef;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600}
+    .warn{background:#2b2213;border:1px solid #8a6427;color:#f4dfb5;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:14px;line-height:1.45}
+    .install-grid{display:grid;grid-template-columns:1fr;gap:12px}
+    @media (min-width:620px){.install-grid{grid-template-columns:1fr 1fr}}
+    .install-box{background:#101813;border:1px solid #2f4335;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+    .install-box h3{margin:0 0 4px;font-size:15px;color:#eef7ef}
+    .install-box p{margin:0;font-size:13px}
+    .btn{cursor:pointer;background:#2d7a45;border:1px solid #5bc47b;color:#ffffff;font-weight:600;font-size:14px;padding:10px 14px;border-radius:10px;width:100%}
+    .btn:hover{background:#368d51}
+    .btn-secondary{background:#1f3828;border-color:#446b50}
+    .btn-secondary:hover{background:#294935}
+    .unsupported{color:#f4b8a6;font-size:13px}
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="card">
       <span class="badge">Latest Release: v0.3.1 (build 301)</span>
-      <h1>TABLE Life Counter OTA</h1>
-      <p>Official over-the-air firmware distribution for the Waveshare ESP32-S3-Touch-LCD-5 tabletop life counter.</p>
+      <h1>TABLE Life Counter Updates</h1>
+      <p>Official Wi-Fi OTA and USB-C browser installer for the <strong>Waveshare ESP32-S3-Touch-LCD-5</strong> (800&times;480 capacitive-touch, N16R8).</p>
     </div>
+
     <div class="card">
-      <h2>Release Notes</h2>
-      <p>First live Wi-Fi OTA release! Fixed shift key, live Wi-Fi connect feedback, and official OTA source.</p>
-      <ul>
-        <li><strong>Manifest:</strong> <a href="manifest.json"><code>manifest.json</code></a></li>
-        <li><strong>Firmware Binary:</strong> <a href="https://github.com/djpulsipher/table-updates/releases/download/v0.3.1/app.bin"><code>app.bin</code></a> (1,841,584 bytes / 1.76 MB)</li>
-        <li><strong>SHA-256:</strong> <code>a8e0c6d404ea5c50b70ef043ecf2b29f19021f3b717f6fb3a984e02a3ea5aa48</code></li>
-      </ul>
+      <h2>1-Click USB-C Browser Installer &amp; Recovery (Chrome / Edge)</h2>
+      <div class="warn">
+        <strong>Hardware notice:</strong> For the <strong>800&times;480</strong> Waveshare ESP32-S3-Touch-LCD-5 only (not 5B/5C). Keep the board's battery switch <strong>OFF</strong> while connected to USB-C. Requires desktop Chrome or Edge.
+      </div>
+      <div class="install-grid">
+        <div class="install-box">
+          <div>
+            <h3>Full First Install / Recovery</h3>
+            <p>Use on new boards, when upgrading from v0.1/v0.2 (dual-OTA partition migration), or to recover a unit. Resets saved games and installs all 26 land backgrounds (~2 min).</p>
+          </div>
+          <esp-web-install-button manifest="webtools-manifest.json">
+            <button slot="activate" class="btn">Install v0.3.1 (Full Image)</button>
+            <span slot="unsupported" class="unsupported">Open this page in desktop Chrome or Edge for USB-C flashing.</span>
+          </esp-web-install-button>
+        </div>
+        <div class="install-box">
+          <div>
+            <h3>USB App-Only Update</h3>
+            <p>For boards already running v0.3.x. Updates firmware to v0.3.1 while keeping saved games, Wi-Fi settings, and artwork (~15 sec).</p>
+          </div>
+          <esp-web-install-button manifest="webtools-update-manifest.json">
+            <button slot="activate" class="btn btn-secondary">Update App Only (v0.3.1)</button>
+            <span slot="unsupported" class="unsupported">Open this page in desktop Chrome or Edge for USB-C flashing.</span>
+          </esp-web-install-button>
+        </div>
+      </div>
     </div>
+
     <div class="card">
-      <h2>How to Update Your Device</h2>
+      <h2>Wi-Fi Over-the-Air Update (On Device)</h2>
       <ol>
-        <li>Open the center menu on your TABLE unit &rarr; <strong>Settings</strong> &rarr; <strong>WIFI &amp; UPDATES</strong>.</li>
+        <li>Open the center menu on your TABLE unit &rarr; <strong>Settings</strong> &rarr; <strong>Features</strong> &rarr; <strong>WIFI &amp; UPDATES</strong>.</li>
         <li>Connect to Wi-Fi via <strong>PHONE SETUP (QR)</strong> or <strong>SCAN WI-FI</strong>.</li>
         <li>Tap <strong>CHECK FOR UPDATES</strong>, then <strong>INSTALL v0.3.1</strong>.</li>
       </ol>
+    </div>
+
+    <div class="card">
+      <h2>Release Notes &amp; Checksums (v0.3.1)</h2>
+      <p>First live Wi-Fi OTA release! Fixed shift key, live Wi-Fi connect feedback, and official OTA source.</p>
+      <ul>
+        <li><strong>OTA Manifest:</strong> <a href="manifest.json"><code>manifest.json</code></a></li>
+        <li><strong>Web Tools Manifests:</strong> <a href="webtools-manifest.json"><code>webtools-manifest.json</code></a> &middot; <a href="webtools-update-manifest.json"><code>webtools-update-manifest.json</code></a></li>
+        <li><strong>Firmware Binary:</strong> <a href="https://github.com/djpulsipher/table-updates/releases/download/v0.3.1/app.bin"><code>app.bin</code></a> (1,841,584 bytes / 1.76 MB)</li>
+        <li><strong>App SHA-256:</strong> <code>a8e0c6d404ea5c50b70ef043ecf2b29f19021f3b717f6fb3a984e02a3ea5aa48</code></li>
+      </ul>
     </div>
   </div>
 </body>
